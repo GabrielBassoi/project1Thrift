@@ -5,6 +5,8 @@ export interface ItemCardFunction extends ClothingProduct {
   itemInfo: ItemInfo;
   handleQuantityAdjust: (delta: number) => void;
   handleAddCheckout: (newItem: CheckoutItem) => void;
+  handleDeleteItem: () => void;
+  handleEditItem: () => void;
 }
 
 export default function ItemCard({
@@ -19,6 +21,8 @@ export default function ItemCard({
   itemInfo,
   handleQuantityAdjust,
   handleAddCheckout,
+  handleDeleteItem,
+  handleEditItem
 }: ItemCardFunction) {
   return (
     <div className="ItemCard">
@@ -76,7 +80,7 @@ export default function ItemCard({
         </div>
       )}
 
-      <button id="addToCart"
+      <button className="ItemButton" id="addToCart"
         disabled={itemInfo.itemQuantity === 0}
         onClick={() => handleAddCheckout({
           id: crypto.randomUUID(),
@@ -89,6 +93,8 @@ export default function ItemCard({
       >
         Add to Cart
       </button>
+      <button className="ItemButton" id="editButton" onClick={handleEditItem}>Edit</button>
+      <button className="ItemButton" id="deleteButton" onClick={handleDeleteItem}>Delete</button>
     </div>
   );
 }

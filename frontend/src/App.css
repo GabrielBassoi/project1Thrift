@@ -217,7 +217,7 @@
   display: flex;
   flex-direction: column;
   width: 210px;
-  height: 590px;
+  height: 670px;
 
   background-color: #1e1f27;
   border-radius: 15px;
@@ -268,6 +268,23 @@
   margin-block-end: 28px;
   color: #ff8b8b;
   font-size: 15px;
+}
+
+.ItemButton {
+  width: 100%;
+  height: 30px;
+  border-radius: 6px;
+  border: none;
+}
+
+#editButton {
+  background-color: dodgerblue;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+#deleteButton {
+  background-color:#791313;
 }
 
 #addToCart {
@@ -381,4 +398,18 @@
 #subtotal {
   font-weight:400;
   margin-right: 10px;
+}
+
+/* FORMS */
+.FormComponent {
+  background-color:  #1e1f27;
+  
+  margin: 10px;
+  padding: 20px;
+  
+  border: none;
+  border-radius: 15px;
+
+  width: 500px;
+  text-align: start;
 }

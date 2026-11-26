@@ -8,13 +8,17 @@ interface ItemsContainerProps {
 
   handleQuantityAdjust: (id: number, delta: number) => void;
   handleAddCheckout: (newItem: CheckoutItem) => void;
+  handleDeleteItem: (id: number) => void;
+  handleEditItem: (id: number) => void;
 }
 
 export default function ItemsContainer({
   data,
   itemsInfo,
   handleQuantityAdjust,
-  handleAddCheckout
+  handleAddCheckout,
+  handleDeleteItem,
+  handleEditItem
 }: ItemsContainerProps) {
   return (
     <div className="ItemContainer">
@@ -30,6 +34,8 @@ export default function ItemsContainer({
           
           handleQuantityAdjust={(delta: number) => handleQuantityAdjust(item.id, delta)}
           handleAddCheckout={(newItem: CheckoutItem) => handleAddCheckout(newItem)}
+          handleDeleteItem={() => handleDeleteItem(item.id)}
+          handleEditItem={() => handleEditItem(item.id)}
         />
       )})}
     </div>
