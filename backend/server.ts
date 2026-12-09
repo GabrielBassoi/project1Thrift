@@ -6,11 +6,15 @@ import mongoose from "mongoose";
 import cors from "cors";
 import "dotenv/config";
 import ClothesItems from "./models/clothesitem";
+import User from "./models/user";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import { authenticatedUser, requireAdmin } from "./middleware/authMiddleware";
 
 // Constants Variables
 const server: Express = express();
 const port: Number = 3000;
-const { MONGO_URI } = process.env;
+const { MONGO_URI, JWT_SECRET } = process.env;
 
 // Middleware
 server.use(express.urlencoded({ extended: true }));
@@ -18,7 +22,7 @@ server.use(express.json());
 server.use(cors());
 
 // Connect to DB and start the server
-if (!MONGO_URI) throw new Error("Mongo URI is not fond in .env");
+if (!MONGO_URI || !JWT_SECRET) throw new Error("Mongo URI is not fond in .env");
 
 mongoose
     .connect(MONGO_URI)
@@ -48,7 +52,7 @@ server.get("/data", async (request, response) => {
 });
 
 // POST route to add a clothing item to the DB
-server.post("/data", async (request, response) => {
+server.post("/data", authenticatedUser , requireAdmin, async (request, response) => {
     const {
         id,
         name,
@@ -86,7 +90,7 @@ server.post("/data", async (request, response) => {
 });
 
 // DELETE route to delete one clothe article by id
-server.delete("/data/:id", async (request, response) => {
+server.delete("/data/:id", authenticatedUser, requireAdmin, async (request, response) => {
     const id = Number(request.params.id);
     try {
         await ClothesItems.findOneAndDelete({id});
@@ -98,7 +102,7 @@ server.delete("/data/:id", async (request, response) => {
 });
 
 // PATCH route to edit one clothes article by id
-server.patch("/data/:id", async (request, response) => {
+server.patch("/data/:id", authenticatedUser, requireAdmin, async (request, response) => {
     const id = Number(request.params.id);
     const clothesArticle = request.body;
     try {
@@ -108,4 +112,42 @@ server.patch("/data/:id", async (request, response) => {
         console.log(error);
         response.status(500).send(error);
     }
-})
+});
+
+// POST route to create new users
+server.post("/register", async (request, response) => {
+    const {username, password} = request.body;
+    try {
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const newUser = new User({username, password: hashedPassword, role: "customer"});
+        await newUser.save();
+        response.status(200).send({message: `User ${username} created`})
+    } catch (error) {
+        if (error instanceof mongoose.mongo.MongoServerError && error.code === 11000)
+            return response.status(409).send({message: "Username already exists"})
+        console.log(error);
+        response.status(500).send(error);
+    }
+});
+
+// POST Login route
+server.post("/login", async (request, response) => {
+    const {username, password} = request.body;
+    try{
+        const loginUser = await User.findOne({username});
+        if (!loginUser) {
+            return response.status(400).send({message: "Incorrect username or password"});
+        } 
+
+        const matchPassword = await bcrypt.compare(password, loginUser.password);
+        if (!matchPassword) {
+            return response.status(400).send({message: "Incorrect username or password"});
+        }
+        
+        const jwtToken = jwt.sign({id: loginUser._id, username, role: loginUser.role}, JWT_SECRET, {expiresIn: "1h"});
+        return response.status(200).send({message: "User is Authenticated", token: jwtToken});
+    } catch (error) {
+        console.log(error);
+        response.status(500).send(error);
+    }
+});
