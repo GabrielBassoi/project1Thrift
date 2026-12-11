@@ -183,30 +183,78 @@
   }
 }
 
+.CenterContent {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 /* NAV BAR*/
 
 .NavBar {
-  margin-top: 20px;
+  background-color: #1e1f27;
+  padding: 20px;
   margin-bottom: 20px;
   display:flex;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.NavBar div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .NavBar img {
   border-radius: 5px;
-  margin-right: 30px;
+}
+
+.NavBar h3 {
+  margin: 0px;
+}
+
+.AuthButton {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color:#1c213d;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  border: none;
+}
+
+.AuthButton:hover {
+  background-color: #15192e;
+}
+
+.AuthPage input{
+  padding: 10px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  background-color: #1e1f27;
+  border: none;
+}
+
+.AuthPage input:hover {
+  background-color: #15192e;
 }
 
 /* THRIFT HAPPENS */
 
 .MainContent {
   display: flex;
+  align-items: flex-start;
 }
 
 /* ITEM CONTAINER */
 
 .ItemContainer {
-  width: 70%;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
 }
@@ -320,7 +368,8 @@
   
   margin: 10px;
   padding: 20px;
-  width: 30%;
+  width: 25%;
+  flex-shrink: 0;
   
   border: none;
   border-radius: 15px;
@@ -410,6 +459,28 @@
   border: none;
   border-radius: 15px;
 
-  width: 500px;
-  text-align: start;
+  text-align: end;
+}
+
+.FormComponent input, select{
+  box-sizing: border-box;
+  background-color: #16171d;
+  padding: 10px;
+  margin-bottom: 16px;
+  margin-left: 6px;
+  width: 200px;
+
+  border-radius: 6px;
+  border: 1px solid #303138
+}
+
+.FormComponent textarea {
+  box-sizing: border-box;
+  vertical-align: top;
+  width: 200px;
+  border-radius: 6px;
+  border: 1px solid #303138;
+  background-color: #16171d;
+  padding: 10px
+
 }

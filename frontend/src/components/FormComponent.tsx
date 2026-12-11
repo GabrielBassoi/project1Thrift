@@ -1,4 +1,4 @@
-import type { FormComponentProps } from "./ThriftHappens";
+import type { FormComponentProps } from "../types/authTypes";
 import type { Fit, ClothingCategory, ClothingSize } from "../data/data";
 
 const fit: Fit[] = ["men", "women", "kids"];
@@ -20,7 +20,7 @@ export default function FormComponent({
     return (
         <div className="FormComponent">
             <form action="" onSubmit={handleOnSubmit}>
-                <label htmlFor="name">Name: </label>
+                <label htmlFor="name">Name </label>
                 <input
                     type="text"
                     name="name"
@@ -30,7 +30,7 @@ export default function FormComponent({
                 />
                 <br />
 
-                <label htmlFor="image">Image: </label>
+                <label htmlFor="image">Image </label>
                 <input
                     type="text"
                     name="image"
@@ -40,7 +40,7 @@ export default function FormComponent({
                 />
                 <br />
 
-                <label htmlFor="fit">Fit: </label>
+                <label htmlFor="fit">Fit </label>
                 <select
                     name="fit"
                     id="fit"
@@ -55,7 +55,7 @@ export default function FormComponent({
                 </select>
                 <br />
 
-                <label htmlFor="category">Category: </label>
+                <label htmlFor="category">Category </label>
                 <select
                     name="category"
                     id="category"
@@ -71,7 +71,7 @@ export default function FormComponent({
                 </select>
                 <br />
 
-                <label htmlFor="size">Size: </label>
+                <label htmlFor="size">Size </label>
                 <select
                     name="size"
                     id="size"
@@ -86,7 +86,7 @@ export default function FormComponent({
                 </select>
                 <br />
 
-                <label htmlFor="color">Color: </label>
+                <label htmlFor="color">Color </label>
                 <input
                     type="text"
                     name="color"
@@ -96,15 +96,17 @@ export default function FormComponent({
                 />
                 <br />
 
-                <label htmlFor="description">Description: </label>
+                <label htmlFor="description">Description </label>
                 <textarea
+                    style={{display:"inline", margin:0, marginBottom:16}}
                     name="description"
                     id="description"
                     value={clothesArticle.description}
                     onChange={handleOnChange}
                 ></textarea>
+                <br />
 
-                <label htmlFor="price">Price: </label>
+                <label htmlFor="price">Price </label>
                 <input
                     type="number"
                     name="price"
@@ -116,7 +118,7 @@ export default function FormComponent({
                 />
                 <br />
 
-                <label htmlFor="quantity">Quantity: </label>
+                <label htmlFor="quantity">Quantity </label>
                 <input
                     type="number"
                     name="quantity"
@@ -140,7 +142,7 @@ export default function FormComponent({
                 />
                 <br />
                 
-                <button>Submit</button>
+                <button className="AuthButton" >Submit</button>
             </form>
             <p>{responseMessage}</p>
         </div>

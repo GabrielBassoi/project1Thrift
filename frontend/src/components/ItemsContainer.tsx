@@ -1,20 +1,10 @@
-import type { ClothingProduct } from "../data/data";
 import ItemCard from "./ItemCard";
-import type { CheckoutItem, ItemInfo } from "./ThriftHappens";
-
-interface ItemsContainerProps {
-  data: ClothingProduct[];
-  itemsInfo: ItemInfo[];
-
-  handleQuantityAdjust: (id: number, delta: number) => void;
-  handleAddCheckout: (newItem: CheckoutItem) => void;
-  handleDeleteItem: (id: number) => void;
-  handleEditItem: (id: number) => void;
-}
+import type { CheckoutItem, ItemsContainerProps } from "../types/authTypes";
 
 export default function ItemsContainer({
   data,
-  itemsInfo,
+  mode,
+  itemsInfo = [],
   handleQuantityAdjust,
   handleAddCheckout,
   handleDeleteItem,
@@ -24,18 +14,18 @@ export default function ItemsContainer({
     <div className="ItemContainer">
       {data.map((item) => {
         const info = itemsInfo.find((info) => info.id === item.id);
-        if(!info) return null;
 
         return (
         <ItemCard
           key={item.id}
           {...item}
-          itemInfo={info}
+          mode={mode}
+          itemInfo={info ?? {id: 0, quantity: item.quantity, itemQuantity: 0}}
           
-          handleQuantityAdjust={(delta: number) => handleQuantityAdjust(item.id, delta)}
-          handleAddCheckout={(newItem: CheckoutItem) => handleAddCheckout(newItem)}
-          handleDeleteItem={() => handleDeleteItem(item.id)}
-          handleEditItem={() => handleEditItem(item.id)}
+          handleQuantityAdjust={(delta: number) => handleQuantityAdjust?.(item.id, delta)}
+          handleAddCheckout={(newItem: CheckoutItem) => handleAddCheckout?.(newItem)}
+          handleDeleteItem={() => handleDeleteItem?.(item.id)}
+          handleEditItem={() => handleEditItem?.(item.id)}
         />
       )})}
     </div>

@@ -1,16 +1,18 @@
 import CheckoutCard from "./CheckoutCard";
-import type { CheckoutItem } from "./ThriftHappens";
+import type { CheckoutItem } from "../types/authTypes";
 
 export interface CheckoutContainerProps {
   items: CheckoutItem[];
   handleRemoveItemCheckout: (id:string, itemId:number, quantity: number) => void;
   handleEmptyCheckout: () => void;
+  checkoutTotal: number;
 }
 
 export default function CheckoutContainer({
   items,
   handleRemoveItemCheckout,
   handleEmptyCheckout,
+  checkoutTotal,
 }: CheckoutContainerProps) {
   return (
     <div className="CheckoutContainer">
@@ -28,7 +30,7 @@ export default function CheckoutContainer({
       {items.length === 0 
         ? <h3>Cart is empty</h3>
         : <>
-          <h3>Total: CA${items.reduce((acc, item) => acc + item.price * item.itemQuantity, 0).toFixed(2)}</h3>
+          <h3>Total: CA${checkoutTotal.toFixed(2)}</h3>
           <button id="emptyCheckout" onClick={handleEmptyCheckout}>EMPTY CHECKOUT</button>
         </>
       }

@@ -1,4 +1,4 @@
-import type { CheckoutItem } from "./ThriftHappens";
+import type { CheckoutItem } from "../types/authTypes";
 
 export interface CheckoutCardFunction extends CheckoutItem{
   handleRemoveItemCheckout: (quantity: number) => void;
